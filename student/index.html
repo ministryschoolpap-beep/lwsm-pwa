@@ -321,7 +321,7 @@
   };
   $("sheetClose").onclick = () => { $("sheet").style.display = "none"; };
 
-  const LOADED_VERSION = "20261218-1";
+  const LOADED_VERSION = "20261218-2";
   const worker = navigator.serviceWorker;
   const registration = worker ? worker.register("sw.js", { updateViaCache: "none" }).catch(() => null) : Promise.resolve(null);
   let checking = false;
@@ -344,6 +344,7 @@
   $("updateBtn").onclick = async () => {
     if (!navigator.onLine || reloadRequested) return;
     reloadRequested = true;
+    showBar("updateBar", false);
     $("updateBtn").disabled = true;
     const reg = await registration;
     if (reg) {
@@ -354,7 +355,7 @@
     else setTimeout(() => {
       reloadRequested = false;
       $("updateBtn").disabled = false;
-      checkVersion();
+      location.replace(location.pathname + "?u=" + Date.now());
     }, 10000);
   };
   checkVersion();
