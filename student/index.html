@@ -75,7 +75,7 @@
   allowfullscreen></iframe>
 
 <script>
-  const DEFAULT_APP_URL = "https://script.google.com/macros/s/AKfycbzQR5wqe6-uBbmbf9t0fD3Nx2761iWk6bjO4CDjNBHL5Vw28Z6TKPLYZvX0TKZbKe6B/exec";
+  const DEFAULT_APP_URL = "https://script.google.com/macros/s/AKfycbxUMi8xcYXSCGvTGD1T7EGqvKu4AxsOQY7s14xwxY3_E2H6cyDMd2XXJbV3fOZ_coJybw/exec?page=student";
   const $ = id => document.getElementById(id);
 
 
@@ -321,7 +321,7 @@
   };
   $("sheetClose").onclick = () => { $("sheet").style.display = "none"; };
 
-  const LOADED_VERSION = "20261122-2";
+  const LOADED_VERSION = "20261218-1";
   const worker = navigator.serviceWorker;
   const registration = worker ? worker.register("sw.js", { updateViaCache: "none" }).catch(() => null) : Promise.resolve(null);
   let checking = false;
